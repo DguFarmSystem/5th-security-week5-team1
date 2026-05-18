@@ -10,6 +10,7 @@ class AssignmentsCreateRequest(BaseModel):
     content: str
     is_published: bool = False
     attachedFiles: list = []
+    assignmentId: int = None
 
 
 @app.patch("/api/v1/{user_id}/assignments/{assignmentId}", status_code=201)
@@ -20,6 +21,7 @@ def create_assignment(request: AssignmentsCreateRequest):
         "content": request.content,
         "is_published": request.is_published,
         "attachedFiles": request.attachedFiles,
+        "assignmentId": request.assignmentId
     }
 
     if not request.title or not request.attachedFiles:
